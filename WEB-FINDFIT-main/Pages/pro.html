@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindFit Pro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/pro.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+            <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+        </div>
+        <div class="menu">
+            <a href="home.html">Beranda</a>
+            <a href="about.html">Tentang Kami</a>
+            <a href="event.html">Event</a>
+            <a href="friends.html">Teman</a>
+            <a href="community.html">Komunitas</a>
+            <a href="pro.html" class="active">Pro</a>
+            <a href="chat.html">Chat</a>
+            <a href="profile.html">Profil</a>
+            <a href="matching.html">Match</a>
+        </div>
+        <button class="logout-btn" onclick="logout()">Keluar</button>
+    </div>
+
+    <section class="hero">
+        <h1>Join FindFit <span>Pro</span></h1>
+        <p>Flexible Options</p>
+    </section>
+
+    <section class="cards-section">
+        <div class="card">
+            <div class="card-mascot">
+                <svg viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,10 30,160 150,160" fill="#1a0533" />
+                    <circle cx="90" cy="95" r="18" fill="#ede5ff" />
+                    <circle cx="84" cy="91" r="4" fill="#1a0533" />
+                    <circle cx="96" cy="91" r="4" fill="#1a0533" />
+                    <path d="M84 101 Q90 107 96 101" stroke="#1a0533" stroke-width="2" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M128 28 L131 36 L139 36 L133 41 L135 49 L128 44 L121 49 L123 41 L117 36 L125 36 Z"
+                        fill="#c9b8ff" />
+                    <ellipse cx="38" cy="130" rx="10" ry="18" fill="#e8d5ff" transform="rotate(20,38,130)" />
+                    <circle cx="30" cy="148" r="7" fill="#e8d5ff" />
+                    <ellipse cx="142" cy="128" rx="10" ry="18" fill="#e8d5ff" transform="rotate(-20,142,128)" />
+                    <circle cx="150" cy="146" r="7" fill="#e8d5ff" />
+                    <line x1="148" y1="140" x2="144" y2="130" stroke="#e8d5ff" stroke-width="4"
+                        stroke-linecap="round" />
+                    <line x1="154" y1="140" x2="158" y2="130" stroke="#e8d5ff" stroke-width="4"
+                        stroke-linecap="round" />
+                    <rect x="68" y="158" width="16" height="28" rx="8" fill="#1a0533" />
+                    <rect x="96" y="158" width="16" height="28" rx="8" fill="#1a0533" />
+                    <ellipse cx="76" cy="188" rx="13" ry="6" fill="#c9b8ff" />
+                    <ellipse cx="104" cy="188" rx="13" ry="6" fill="#c9b8ff" />
+                </svg>
+            </div>
+            <div class="card-title">MonthlyFit</div>
+            <div class="badge badge-monthly">1 Bulan FindFit Pro</div>
+            <div class="price">Rp 24.000</div>
+            <div class="price-sub">per bulan</div>
+            <button class="btn btn-outline" onclick="openPayment('MonthlyFit','Rp 24.000')">Pilih Paket</button>
+            <div class="features">
+                <div class="feature-item">Akses semua fitur Pro</div>
+                <div class="feature-item">Koneksi teman unlimited</div>
+                <div class="feature-item">Join event eksklusif</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="popular-tag">TERPOPULER</div>
+            <div class="card-mascot">
+                <svg viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,20 140,70 120,160 60,160 40,70" fill="#1a0533" />
+                    <line x1="90" y1="20" x2="60" y2="160" stroke="#3a1060" stroke-width="1.5" />
+                    <line x1="90" y1="20" x2="120" y2="160" stroke="#3a1060" stroke-width="1.5" />
+                    <line x1="40" y1="70" x2="140" y2="70" stroke="#3a1060" stroke-width="1.5" />
+                    <circle cx="75" cy="98" r="8" fill="#ede5ff" />
+                    <circle cx="105" cy="98" r="8" fill="#ede5ff" />
+                    <circle cx="74" cy="97" r="4" fill="#1a0533" />
+                    <circle cx="104" cy="97" r="4" fill="#1a0533" />
+                    <path d="M76 114 Q90 145 104 114" stroke="#ede5ff" stroke-width="3" fill="none"
+                        stroke-linecap="round" />
+                    <ellipse cx="46" cy="120" rx="8" ry="16" fill="#d9c8ff" transform="rotate(15,46,120)" />
+                    <ellipse cx="134" cy="120" rx="8" ry="16" fill="#d9c8ff" transform="rotate(-15,134,120)" />
+                    <rect x="68" y="160" width="16" height="26" rx="8" fill="#1a0533" />
+                    <rect x="96" y="160" width="16" height="26" rx="8" fill="#1a0533" />
+                    <ellipse cx="76" cy="186" rx="12" ry="5" fill="#c9b8ff" />
+                    <ellipse cx="104" cy="186" rx="12" ry="5" fill="#c9b8ff" />
+                </svg>
+            </div>
+            <div class="card-title">YearFit</div>
+            <div class="badge badge-year">1 Tahun FindFit Pro</div>
+            <div class="price">Rp 265.000</div>
+            <div class="price-sub">per tahun</div>
+            <button class="btn btn-primary" onclick="openPayment('YearFit','Rp 265.000')">Pilih Paket</button>
+            <div class="features">
+                <div class="feature-item">Semua fitur MonthlyFit</div>
+                <div class="feature-item">Badge eksklusif YearFit</div>
+                <div class="feature-item">Prioritas dukungan</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-mascot">
+                <svg viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="90,15 20,165 160,165" fill="#1a0533" />
+                    <polygon points="90,15 68,70 112,70" fill="white" opacity=".9" />
+                    <circle cx="90" cy="110" r="20" fill="#f0e5ff" />
+                    <circle cx="83" cy="106" r="4" fill="#1a0533" />
+                    <circle cx="97" cy="106" r="4" fill="#1a0533" />
+                    <path d="M80 116 Q90 130 100 116" stroke="#1a0533" stroke-width="2.5" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M40 55 Q55 40 70 55" stroke="#d9c8ff" stroke-width="6" fill="none"
+                        stroke-linecap="round" />
+                    <path d="M110 55 Q125 40 140 55" stroke="#d9c8ff" stroke-width="6" fill="none"
+                        stroke-linecap="round" />
+                    <rect x="68" y="163" width="16" height="26" rx="8" fill="#1a0533" />
+                    <rect x="96" y="163" width="16" height="26" rx="8" fill="#1a0533" />
+                    <ellipse cx="76" cy="188" rx="12" ry="5" fill="#c9b8ff" />
+                    <ellipse cx="104" cy="188" rx="12" ry="5" fill="#c9b8ff" />
+                </svg>
+            </div>
+            <div class="card-title">TriFit</div>
+            <div class="badge badge-tri">3 Bulan FindFit Pro</div>
+            <div class="price">Rp 65.000</div>
+            <div class="price-sub">per 3 bulan</div>
+            <button class="btn btn-outline" onclick="openPayment('TriFit','Rp 65.000')">Pilih Paket</button>
+            <div class="features">
+                <div class="feature-item">Akses semua fitur Pro</div>
+                <div class="feature-item">Event priority access</div>
+                <div class="feature-item">Statistik workout lanjutan</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-box">
+            <h2 id="paymentTitle">Pembayaran</h2>
+            <p id="paymentPrice">Rp 0</p>
+
+            <p class="qris-instruction">Silakan scan QRIS di bawah ini:</p>
+            <img src="../assets/qrfindfit.jpeg" alt="QRIS FindFit" class="qris-image">
+
+            <div class="upload-section">
+                <label for="paymentProof" class="upload-label">Bukti Pembayaran (Opsional)</label>
+                <input type="file" id="paymentProof" accept="image/*" class="file-input">
+            </div>
+            <button onclick="confirmPayment()">Saya Sudah Bayar</button>
+            <button class="close-payment" onclick="closePayment()">Batal</button>
+        </div>
+    </div>
+
+    <script type="module" src="../js/pro.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,272 @@
+:root {
+    --bg: #f5f0ff;
+    --card-bg: #ede5ff;
+    --purple-light: #c9b8ff;
+    --purple-mid: #9b7fe8;
+    --purple-dark: #6b3fa0;
+    --text: #1a0533;
+    --badge-monthly: #d4b8ff;
+    --badge-year: #b8c8ff;
+    --badge-tri: #f0b8ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 95%;
+    margin: 20px auto;
+    padding: 18px 30px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #6C5CE7;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #111;
+    padding: 10px 18px;
+    border-radius: 12px;
+    transition: .2s;
+    font-weight: 500;
+}
+
+.menu a:hover { background: #f1f1ff; }
+.menu .active { background: #6C5CE7; color: white; }
+
+.logout-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #111;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.hero h1 span { color: var(--purple-dark); }
+.hero p { font-size: .95rem; color: #888; letter-spacing: 1px; }
+
+/* CARDS */
+.cards-section {
+    padding: 20px 40px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px 32px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(107, 63, 160, 0.18);
+    border-color: var(--purple-mid);
+}
+
+.card:nth-child(1) { background: #ede5ff; }
+.card:nth-child(2) { background: #e5edff; }
+.card:nth-child(3) { background: #f5e5ff; }
+
+.card::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    opacity: .15;
+    top: -40px;
+    right: -40px;
+    background: var(--purple-dark);
+}
+
+.card-mascot {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.card-mascot svg { width: 180px; height: 180px; }
+.card-title { font-size: 2rem; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+
+.badge { font-size: 0.72rem; padding: 5px 14px; border-radius: 100px; margin-bottom: 20px; font-weight: 700; }
+.badge-monthly { background: var(--badge-monthly); color: #4a1a7a; }
+.badge-year { background: var(--badge-year); color: #1a2f7a; }
+.badge-tri { background: var(--badge-tri); color: #6a1a7a; }
+
+.price { font-size: 2.8rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.price-sub { font-size: 0.75rem; color: #999; margin-bottom: 28px; }
+
+.btn { width: 100%; padding: 14px 0; border-radius: 12px; border: none; cursor: pointer; font-size: 1rem; font-weight: 700; transition: .25s; }
+.btn-primary { background: var(--purple-dark); color: white; }
+.btn-primary:hover { background: #52208a; }
+.btn-outline { background: transparent; color: var(--purple-dark); border: 2px solid var(--purple-dark); }
+.btn-outline:hover { background: var(--purple-dark); color: white; }
+
+.features { margin-top: 20px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.feature-item { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: #444; font-weight: 600; }
+.feature-item::before { content: '✦'; color: var(--purple-mid); font-size: 0.7rem; }
+
+.popular-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--purple-dark);
+    color: white;
+    font-size: 0.65rem;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+/* PAYMENT MODAL */
+.payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .5);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.payment-box {
+    background: white;
+    padding: 35px;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.payment-box h2 { font-size: 32px; margin-bottom: 14px; }
+.payment-box p { font-size: 22px; margin-bottom: 20px; color: #6C5CE7; font-weight: 700; }
+.payment-box button { width: 100%; padding: 14px; border: none; border-radius: 14px; background: #6C5CE7; color: white; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+.close-payment { background: #111 !important; }
+
+/* Tambahan untuk QRIS */
+.qris-instruction {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.qris-image {
+    width: 220px;
+    max-width: 100%;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 3px solid #ede5ff;
+    padding: 10px;
+    background: white;
+}
+
+/* FITUR UPLOAD BUKTI PEMBAYARAN */
+.upload-section {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.upload-label {
+    display: block;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.file-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #c9b8ff;
+    border-radius: 12px;
+    background: #f5f0ff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #444;
+    cursor: pointer;
+    outline: none;
+}
+
+.file-input::file-selector-button {
+    background: #9b7fe8;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.file-input::file-selector-button:hover {
+    background: #6b3fa0;
+}
+
+/* MEDIA QUERIES (Pastikan selalu di paling bawah) */
+@media(max-width: 900px) {
+    .cards-section { grid-template-columns: 1fr; max-width: 480px; }
+    .menu { display: none; }
+}

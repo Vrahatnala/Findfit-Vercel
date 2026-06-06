@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindFit Komunitas</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/community.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+      <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+    </div>
+    <div class="menu">
+      <a href="home.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="event.html">Event</a>
+      <a href="friends.html">Teman</a>
+      <a href="community.html" class="active">Komunitas</a>
+      <a href="pro.html">Pro</a>
+      <a href="chat.html">Chat</a>
+      <a href="profile.html">Profil</a>
+      <a href="matching.html">Match</a>
+    </div>
+    <button class="logout-btn" onclick="logout()">Keluar</button>
+  </div>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-text">
+      <h1>Komunitas</h1>
+      <p>Temukan dan bergabung dengan komunitas olahraga favoritmu</p>
+    </div>
+    <button class="create-btn" id="createCommunityBtn" onclick="openCreateModal()" style="display:none">
+      + Buat Komunitas
+    </button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrapper">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('all')" id="tab-all">🌐 Semua Komunitas</button>
+      <button class="tab-btn" onclick="switchTab('mine')" id="tab-mine">
+        👥 Komunitas Saya
+        <span class="badge-count" id="mineCount" style="display:none"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SEARCH & FILTER -->
+  <div class="search-row">
+    <input type="text" id="searchInput" placeholder="🔍 Cari komunitas..." oninput="filterCommunities()">
+    <select id="sportFilter" onchange="filterCommunities()">
+      <option value="">Semua Olahraga</option>
+      <option>Sepak Bola</option>
+      <option>Futsal</option>
+      <option>Basket</option>
+      <option>Badminton</option>
+      <option>Tenis</option>
+      <option>Padel</option>
+      <option>Golf</option>
+      <option>Lari</option>
+      <option>Gym</option>
+      <option>Yoga</option>
+      <option>Renang</option>
+      <option>Voli</option>
+      <option>Hiking</option>
+      <option>Sepeda</option>
+      <option>Muay Thai</option>
+      <option>Tinju</option>
+      <option>Karate</option>
+      <option>Taekwondo</option>
+    </select>
+    <select id="typeFilter" onchange="filterCommunities()">
+      <option value="">Semua Tipe</option>
+      <option value="public">🌐 Publik</option>
+      <option value="private">🔒 Private</option>
+    </select>
+  </div>
+
+  <!-- TAB: SEMUA KOMUNITAS -->
+  <div id="page-all" class="tab-page active">
+    <div id="loadingAll" class="loading-state">Memuat komunitas...</div>
+    <div class="communities-grid" id="allCommunitiesGrid"></div>
+  </div>
+
+  <!-- TAB: KOMUNITAS SAYA -->
+  <div id="page-mine" class="tab-page">
+    <div id="loadingMine" class="loading-state" style="display:none">Memuat...</div>
+    <div class="communities-grid" id="myCommunitiesGrid"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       MODAL: BUAT KOMUNITAS
+  ══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="createModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>✨ Buat Komunitas</h2>
+        <button class="modal-close" onclick="closeCreateModal()">✕</button>
+      </div>
+
+      <!-- STEP 1: INFO DASAR -->
+      <div class="modal-step" id="step1">
+        <div class="step-indicator">
+          <span class="step active">1</span>
+          <div class="step-line"></div>
+          <span class="step">2</span>
+          <div class="step-line"></div>
+          <span class="step">3</span>
+        </div>
+        <h3 class="step-title">Info Dasar</h3>
+
+        <label class="form-label">Nama Komunitas *</label>
+        <input type="text" id="communityName" class="form-input" placeholder="Contoh: Lari Pagi Banjarmasin">
+
+        <label class="form-label">Olahraga *</label>
+        <select id="communitySport" class="form-input">
+          <option value="">Pilih olahraga...</option>
+          <option>Sepak Bola</option>
+          <option>Futsal</option>
+          <option>Basket</option>
+          <option>Badminton</option>
+          <option>Tenis</option>
+          <option>Padel</option>
+          <option>Golf</option>
+          <option>Lari</option>
+          <option>Gym</option>
+          <option>Yoga</option>
+          <option>Renang</option>
+          <option>Voli</option>
+          <option>Hiking</option>
+          <option>Sepeda</option>
+          <option>Muay Thai</option>
+          <option>Tinju</option>
+          <option>Karate</option>
+          <option>Taekwondo</option>
+        </select>
+
+        <label class="form-label">Deskripsi</label>
+        <textarea id="communityDesc" class="form-input form-textarea"
+          placeholder="Ceritakan tentang komunitas ini..."></textarea>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" onclick="closeCreateModal()">Batal</button>
+          <button class="btn-primary" onclick="goStep(2)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PENGATURAN -->
+      <div class="modal-step" id="step2" style="display:none">
+        <div class="step-indicator">
+          <span class="step done">✓</span>
+          <div class="step-line filled"></div>
+          <span class="step active">2</span>
+          <div class="step-line"></div>
+          <span class="step">3</span>
+        </div>
+        <h3 class="step-title">Pengaturan</h3>
+
+        <label class="form-label">Tipe Komunitas *</label>
+        <div class="radio-group">
+          <label class="radio-card" id="radioPublic">
+            <input type="radio" name="communityType" value="public" checked onchange="updateTypeUI()">
+            <div class="radio-body">
+              <span class="radio-icon">🌐</span>
+              <div>
+                <strong>Publik</strong>
+                <p>Siapa saja bisa langsung bergabung</p>
+              </div>
+            </div>
+          </label>
+          <label class="radio-card" id="radioPrivate">
+            <input type="radio" name="communityType" value="private" onchange="updateTypeUI()">
+            <div class="radio-body">
+              <span class="radio-icon">🔒</span>
+              <div>
+                <strong>Private</strong>
+                <p>Hanya bisa masuk lewat undangan</p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <label class="form-label">Maksimal Anggota</label>
+        <div class="input-with-icon">
+          <input type="number" id="maxMembers" class="form-input" placeholder="Tidak terbatas" min="2" max="10000">
+          <span class="input-suffix">anggota</span>
+        </div>
+        <p class="form-hint">Kosongkan jika tidak ingin membatasi jumlah anggota</p>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" onclick="goStep(1)">← Kembali</button>
+          <button class="btn-primary" onclick="goStep(3)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: UNDANG ANGGOTA -->
+      <div class="modal-step" id="step3" style="display:none">
+        <div class="step-indicator">
+          <span class="step done">✓</span>
+          <div class="step-line filled"></div>
+          <span class="step done">✓</span>
+          <div class="step-line filled"></div>
+          <span class="step active">3</span>
+        </div>
+        <h3 class="step-title">Undang Anggota</h3>
+        <p class="form-hint" style="margin-bottom:14px;">Undang teman-temanmu untuk bergabung (opsional). Hanya akun Pro
+          yang bisa dijadikan admin.</p>
+
+        <div class="invite-search-box">
+          <input type="text" id="inviteSearchInput" placeholder="Cari nama teman..." oninput="searchUsersToInvite()">
+        </div>
+        <div id="inviteSearchResults" class="invite-results"></div>
+
+        <div id="inviteList" class="invite-list">
+          <p class="empty-invite">Belum ada anggota yang diundang</p>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" onclick="goStep(2)">← Kembali</button>
+          <button class="btn-primary btn-create" onclick="createCommunity()" id="createSubmitBtn">
+            🚀 Buat Komunitas
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       MODAL: DETAIL KOMUNITAS
+  ══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div class="detail-header-info">
+          <div class="detail-avatar" id="detailAvatar">C</div>
+          <div>
+            <h2 id="detailName">Nama Komunitas</h2>
+            <p id="detailMeta" class="detail-meta">Olahraga • 0 anggota</p>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeDetailModal()">✕</button>
+      </div>
+
+      <div id="detailBody">
+        <!-- dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       MODAL: KELOLA KOMUNITAS (ADMIN/CREATOR)
+  ══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="manageModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h2>⚙️ Kelola Komunitas</h2>
+        <button class="modal-close" onclick="closeManageModal()">✕</button>
+      </div>
+      <div class="manage-tabs">
+        <button class="manage-tab active" onclick="switchManageTab('members')" id="mtab-members">👥 Anggota</button>
+        <button class="manage-tab" onclick="switchManageTab('requests')" id="mtab-requests">
+          📥 Permintaan
+          <span class="badge-count" id="reqBadge" style="display:none"></span>
+        </button>
+        <button class="manage-tab" onclick="switchManageTab('invite')" id="mtab-invite">📤 Undang</button>
+        <button class="manage-tab" onclick="switchManageTab('settings')" id="mtab-settings">🔧 Pengaturan</button>
+      </div>
+
+      <!-- ANGGOTA -->
+      <div class="manage-panel" id="mpanel-members">
+        <div id="membersList"></div>
+      </div>
+
+      <!-- PERMINTAAN -->
+      <div class="manage-panel" id="mpanel-requests" style="display:none">
+        <div id="requestsList"></div>
+      </div>
+
+      <!-- UNDANG -->
+      <div class="manage-panel" id="mpanel-invite" style="display:none">
+        <div class="invite-search-box">
+          <input type="text" id="manageInviteSearch" placeholder="Cari nama teman..."
+            oninput="searchUsersToInviteManage()">
+        </div>
+        <div id="manageInviteResults" class="invite-results"></div>
+      </div>
+
+      <!-- PENGATURAN -->
+      <div class="manage-panel" id="mpanel-settings" style="display:none">
+        <div class="settings-form">
+          <label class="form-label">Nama Komunitas</label>
+          <input type="text" id="editCommunityName" class="form-input">
+
+          <label class="form-label">Deskripsi</label>
+          <textarea id="editCommunityDesc" class="form-input form-textarea"></textarea>
+
+          <label class="form-label">Tipe</label>
+          <select id="editCommunityType" class="form-input">
+            <option value="public">🌐 Publik</option>
+            <option value="private">🔒 Private</option>
+          </select>
+
+          <label class="form-label">Maksimal Anggota</label>
+          <input type="number" id="editMaxMembers" class="form-input" placeholder="Tidak terbatas">
+
+          <div class="settings-actions">
+            <button class="btn-primary" onclick="saveSettings()">💾 Simpan Perubahan</button>
+            <button class="btn-danger" onclick="deleteCommunityConfirm()" id="deleteBtn" style="display:none">🗑️ Hapus
+              Komunitas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="../js/community.js"></script>
+</body>
+
+</html>

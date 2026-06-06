@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Event - FindFit</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/event.css">
+    <link rel="stylesheet" href="../css/event-join.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+            <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+        </div>
+        <div class="menu">
+            <a href="home.html">Beranda</a>
+            <a href="event.html" class="active">Event</a>
+            <a href="friends.html">Teman</a>
+            <a href="community.html">Komunitas</a>
+            <a href="pro.html">Pro</a>
+            <a href="chat.html">Chat</a>
+            <a href="profile.html">Profil</a>
+            <a href="matching.html">Match</a>
+        </div>
+        <button class="logout-btn" onclick="logout()">Keluar</button>
+    </div>
+
+    <div class="header">
+        <h1>Pendaftaran Event</h1>
+        <p>Isi formulir pendaftaran dan selesaikan pembayaran untuk bergabung.</p>
+    </div>
+
+    <div class="join-container">
+        <!-- Event Details Section -->
+        <div class="event-details-section" id="eventDetails">
+            <div class="loading-text">Memuat detail event...</div>
+        </div>
+
+        <!-- Registration Form Section -->
+        <div class="registration-section">
+            <h2>Formulir Pendaftaran</h2>
+            <form id="registrationForm" onsubmit="handleRegistration(event)">
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap</label>
+                    <input type="text" id="fullName" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon / WhatsApp</label>
+                    <input type="tel" id="phone" placeholder="Masukkan nomor telepon Anda" required>
+                </div>
+
+                <h2>Pembayaran QRIS</h2>
+                <p class="payment-desc">Silakan scan QR Code di bawah ini menggunakan aplikasi e-wallet atau m-banking
+                    Anda untuk melakukan pembayaran.</p>
+                <div class="qris-container">
+                    <!-- Placeholder QRIS image -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg"
+                        alt="QRIS Payment" class="qris-image">
+                    <div class="qris-amount" id="qrisAmount">Rp 50.000</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentProof">Bukti Pembayaran (Opsional untuk sekarang)</label>
+                    <input type="file" id="paymentProof" accept="image/*">
+                </div>
+
+                <button type="submit" class="submit-btn">Selesaikan Pendaftaran</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/event-join.js"></script>
+</body>
+
+</html>

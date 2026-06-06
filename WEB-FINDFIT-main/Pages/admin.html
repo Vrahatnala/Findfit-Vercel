@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FindFit</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo" onclick="location.href='home.html'"
+            style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
+            <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+            <span style="font-size: 16px; font-weight: 800; color: #ef4444; letter-spacing: 0.5px;">ADMIN</span>
+        </div>
+        <div class="menu">
+            <a href="home.html">Kembali ke Beranda</a>
+            <a href="event.html">Lihat Halaman Event</a>
+        </div>
+        <button class="logout-btn" onclick="logout()">Keluar</button>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <p>Kelola event, komunitas, dan pantau statistik FindFit.</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-title">Total Pendapatan</div>
+                <div class="stat-value" id="statRevenue">Rp 0</div>
+                <div class="stat-sub">Dari langganan Pro</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Pengguna Pro</div>
+                <div class="stat-value" id="statProUsers">0</div>
+                <div class="stat-sub">User aktif</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Total Event</div>
+                <div class="stat-value" id="statEvents">0</div>
+                <div class="stat-sub">Event terdaftar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Total Komunitas</div>
+                <div class="stat-value" id="statCommunities">0</div>
+                <div class="stat-sub">Grup aktif</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Manajemen Event</h2>
+        <div class="table-container">
+            <table class="event-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Gambar Banner</th>
+                        <th>Nama Event</th>
+                        <th>Tanggal</th>
+                        <th>Lokasi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="adminEventsList">
+                    <tr>
+                        <td colspan="6" class="loading-text">Memuat data event...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="communities-section">
+            <h2 class="section-title">Manajemen Komunitas</h2>
+            <div class="table-container">
+                <table class="event-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Komunitas</th>
+                            <th>Olahraga</th>
+                            <th>Jumlah Member</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminCommunitiesList">
+                        <tr>
+                            <td colspan="5" class="loading-text">Memuat data komunitas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+
+</html>

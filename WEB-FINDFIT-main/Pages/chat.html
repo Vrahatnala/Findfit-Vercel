@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindFit Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/chat.css">
+</head>
+
+<body>
+
+  <div class="navbar-wrapper">
+    <div class="navbar">
+      <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+        <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+      </div>
+      <div class="nav-menu">
+        <a href="home.html">Beranda</a>
+        <a href="about.html">Tentang Kami</a>
+        <a href="event.html">Event</a>
+        <a href="friends.html">Teman</a>
+        <a href="community.html">Komunitas</a>
+        <a href="pro.html">Pro</a>
+        <a href="chat.html" class="active">Chat</a>
+        <a href="profile.html">Profil</a>
+        <a href="matching.html">Match</a>
+      </div>
+      <button class="logout-btn" onclick="logout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="chat-layout">
+
+    <!-- ═══════════════ SIDEBAR KIRI ═══════════════ -->
+    <div class="chat-sidebar">
+      <div class="search-box">
+        <input type="text" id="sidebarSearch" placeholder="Cari chat..." oninput="filterSidebar()">
+      </div>
+      <div class="section-title">Komunitas</div>
+      <div class="chat-list" id="communityContainer">
+        <div class="friend-item" onclick="switchChat('community','FindFit Community',true)">
+          <div class="avatar community-avatar">FF</div>
+          <div class="friend-info">
+            <div class="friend-name">FindFit Community</div>
+            <div class="friend-status">Grup semua member</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:20px;">Teman</div>
+      <div class="chat-list" id="friendContainer">
+        <div class="empty-box">Belum ada teman</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ AREA CHAT UTAMA ═══════════════ -->
+    <div class="chat-area">
+
+      <div class="chat-top">
+        <div class="chat-top-avatar" id="chatTopAvatar">FF</div>
+        <div class="chat-top-info">
+          <h3 id="chatTitle">FindFit Community</h3>
+          <div class="online" id="chatSubtitle">Grup semua member</div>
+        </div>
+        <button class="info-toggle-btn" onclick="toggleInfoSidebar()" title="Info">ℹ️</button>
+      </div>
+
+      <!-- Panel Request Join -->
+      <div id="requestPanel"
+        style="display:none; padding:10px 20px; background:#fff8e1; border-bottom:1px solid #ffe082;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:13px; font-weight:700; color:#f59e0b;">📥 Permintaan Bergabung</span>
+          <button onclick="toggleRequestList()"
+            style="background:none;border:none;cursor:pointer;font-size:12px;color:#6C5CE7;font-weight:700;">Lihat</button>
+        </div>
+        <div id="requestList" style="display:none; margin-top:8px;"></div>
+      </div>
+
+      <!-- Pesan -->
+      <div class="messages" id="messages">
+        <div class="empty-chat">
+          <div class="empty-chat-icon">💬</div>
+          <h2>FindFit Chat</h2>
+          <p>Pilih chat dari sidebar untuk memulai percakapan!</p>
+        </div>
+      </div>
+
+      <!-- Schedule Picker -->
+      <div id="schedulePicker" style="display:none; padding:10px 20px; background:#f5f3ff; border-top:1px solid #eee;">
+        <label style="font-size:13px; font-weight:600; color:#6C5CE7;">📅 Pilih Jadwal Olahraga:</label>
+        <input type="datetime-local" id="scheduleInput"
+          style="margin-left:10px; padding:8px 12px; border:none; border-radius:10px; background:white; font-family:'DM Sans',sans-serif;">
+      </div>
+
+      <!-- Location Picker -->
+      <div id="locationPicker" style="display:none; padding:10px 20px; background:#f0fff4; border-top:1px solid #eee;">
+        <label style="font-size:13px; font-weight:600; color:#27ae60;">📍 Lokasi kamu:</label>
+        <div id="locationResults" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;"></div>
+        <div id="mapPreview" style="margin-top:8px; border-radius:12px; overflow:hidden; display:none;">
+          <iframe id="mapFrame" width="100%" height="180" style="border:0; border-radius:12px;" allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Input Chat -->
+      <div class="chat-input">
+        <button class="schedule-btn" onclick="toggleLocationPicker()" title="Kirim Lokasi">📍</button>
+        <button class="schedule-btn" onclick="toggleSchedulePicker()" title="Atur jadwal olahraga">📅</button>
+        <div class="input-wrapper">
+          <input type="text" id="messageInput" placeholder="Tulis pesan... (Enter untuk kirim)"
+            onkeypress="handleKeyPress(event)">
+        </div>
+        <button class="send-btn" onclick="sendMessage()">Kirim</button>
+      </div>
+
+    </div>
+    <!-- akhir chat-area -->
+
+    <!-- ═══════════════ INFO SIDEBAR KANAN ═══════════════ -->
+    <div class="info-sidebar hidden" id="infoSidebar">
+      <div class="info-header">
+        <div class="big-avatar" id="infoAvatar">FF</div>
+        <h3 id="infoName">FindFit Community</h3>
+        <p id="infoType" style="font-size:12px;color:#999;margin-top:4px;">Grup semua member</p>
+      </div>
+      <div class="info-section">
+        <span class="info-title">Tentang</span>
+        <p class="info-desc" id="infoDesc">Gabung komunitas olahraga, temukan partner workout, dan mulai perjalanan
+          fitness kamu bersama FindFit.</p>
+      </div>
+      <div class="info-section" id="communityInfoSection" style="display:none;">
+        <span class="info-title">Info Komunitas</span>
+        <div class="info-stats" id="communityStats"></div>
+      </div>
+      <div class="info-actions" id="infoActions"></div>
+    </div>
+
+  </div>
+  <!-- akhir chat-layout -->
+
+  <script type="module" src="../js/chat.js"></script>
+</body>
+
+</html>

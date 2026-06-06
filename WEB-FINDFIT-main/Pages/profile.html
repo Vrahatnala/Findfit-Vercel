@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindFit Profil</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/profile.css">
+
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+      <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+    </div>
+    <div class="menu">
+      <a href="home.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="event.html">Event</a>
+      <a href="friends.html">Teman</a>
+      <a href="community.html">Komunitas</a>
+      <a href="pro.html">Pro</a>
+      <a href="chat.html">Chat</a>
+      <a href="profile.html" class="active">Profil</a>
+      <a href="matching.html">Match</a>
+    </div>
+    <button class="logout-btn" onclick="logout()">Keluar</button>
+  </div>
+
+  <div id="loading" class="loading">
+    Memuat profil FindFit...
+  </div>
+
+  <div id="pageContent" style="display:none;">
+
+    <div class="profile-wrapper">
+      <div class="profile-card">
+
+        <div class="cover"></div>
+
+        <div class="profile-content">
+
+          <img id="profilePhoto" class="profile-photo" src="../assets/logobulat.png">
+
+          <div class="profile-main">
+
+            <div class="profile-info">
+              <h1 id="profileName">Nama User</h1>
+              <p>
+                <span id="profileSport">Olahraga</span>
+                •
+                <span id="profileCity">Kota</span>
+              </p>
+              <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">
+                🕒 Waktu Free: <span id="profileTime" style="font-weight: 500; color: #333;">Belum diatur</span>
+              </p>
+              <div class="badges">
+                <div class="badge" id="memberBadge">Free Member</div>
+                <div class="badge" id="sportBadge">Sport</div>
+                <div class="badge" id="cityBadge">City</div>
+              </div>
+            </div>
+
+            <button class="edit-btn" onclick="openEditModal()">Edit Profil</button>
+
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <h2 id="matchCount">0</h2>
+              <p>Total Match</p>
+            </div>
+            <div class="stat-card">
+              <h2 id="friendCount">0</h2>
+              <p>Teman</p>
+            </div>
+            <div class="stat-card">
+              <h2 id="eventCount">0</h2>
+              <p>Event Diikuti</p>
+            </div>
+            <div class="stat-card">
+              <h2 id="memberStatus">Free</h2>
+              <p>Status Akun</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>Bio</h2>
+            <div class="bio-card" id="profileBio">
+              Bio user akan tampil di sini.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL EDIT -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+
+      <h2>Edit Profil</h2>
+
+      <img id="previewPhoto" class="preview-photo" src="../assets/logobulat.png">
+
+      <input type="text" id="editName" placeholder="Nama Lengkap">
+
+      <select id="editCity">
+        <option value="">Pilih Kota</option>
+        <option>Banjarmasin</option>
+        <option>Banjarbaru</option>
+        <option>Jakarta</option>
+        <option>Bandung</option>
+        <option>Surabaya</option>
+        <option>Yogyakarta</option>
+        <option>Medan</option>
+        <option>Makassar</option>
+        <option>Semarang</option>
+        <option>Balikpapan</option>
+        <option>Samarinda</option>
+        <option>Palembang</option>
+        <option>Bogor</option>
+        <option>Depok</option>
+        <option>Tangerang</option>
+        <option>Bekasi</option>
+      </select>
+
+      <select id="editSport">
+        <option value="">Pilih Hobi Olahraga</option>
+        <option>Sepak Bola</option>
+        <option>Futsal</option>
+        <option>Basket</option>
+        <option>Badminton</option>
+        <option>Tenis</option>
+        <option>Padel</option>
+        <option>Golf</option>
+        <option>Lari</option>
+        <option>Gym</option>
+        <option>Yoga</option>
+        <option>Renang</option>
+        <option>Voli</option>
+        <option>Baseball</option>
+        <option>Softball</option>
+        <option>Hiking</option>
+        <option>Sepeda</option>
+        <option>Skateboard</option>
+        <option>Seluncur Es</option>
+        <option>Muay Thai</option>
+        <option>Tinju</option>
+        <option>Karate</option>
+        <option>Taekwondo</option>
+      </select>
+
+      <button type="button" class="save-btn" style="background:#e0e0ff; color:#6C5CE7; margin-bottom:14px;"
+        onclick="openScheduleModal()">🕒 Atur Hari & Jam Waktu Free</button>
+
+      <textarea id="editBio" placeholder="Tulis bio kamu..."></textarea>
+
+      <label class="upload-label">
+        Ganti Foto Profil
+        <input type="file" id="editPhoto" accept="image/*">
+      </label>
+
+      <label class="upload-label">
+        Ganti Background Profil
+        <input type="file" id="editBackground" accept="image/*">
+      </label>
+
+      <button class="save-btn" onclick="saveProfile()">Simpan Perubahan</button>
+      <button class="close-btn" onclick="closeEditModal()">Tutup</button>
+
+    </div>
+  </div>
+
+  <!-- MODAL SCHEDULE (CIRCULAR CLOCK) -->
+  <div class="modal" id="scheduleModal" style="z-index: 1000;">
+    <div class="modal-content">
+
+      <h2>Jadwal Waktu Free</h2>
+
+      <label style="display:block; margin-bottom:10px; font-weight:600; font-size:0.9rem;">1. Pilih Hari:</label>
+      <div class="days-selector" id="schedDays">
+        <button type="button" class="day-btn" data-day="Senin">Sen</button>
+        <button type="button" class="day-btn" data-day="Selasa">Sel</button>
+        <button type="button" class="day-btn" data-day="Rabu">Rab</button>
+        <button type="button" class="day-btn" data-day="Kamis">Kam</button>
+        <button type="button" class="day-btn" data-day="Jumat">Jum</button>
+        <button type="button" class="day-btn" data-day="Sabtu">Sab</button>
+        <button type="button" class="day-btn" data-day="Minggu">Min</button>
+      </div>
+
+      <label style="display:block; margin:20px 0 10px; font-weight:600; font-size:0.9rem;">2. Pilih Rentang Jam:</label>
+
+      <div id="clockLabel" style="text-align:center; font-weight:bold; color:#6C5CE7; margin-bottom:5px;">Pilih Jam
+      </div>
+      <div style="display:flex; justify-content:center; margin:10px 0 20px;">
+        <div class="circular-clock" id="circularClock">
+          <div class="clock-center"></div>
+          <div class="clock-hand" id="clockHand"></div>
+          <div id="clockNumbers"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-bottom:15px;">
+        <div style="flex:1; text-align:center; padding:10px; background:#f1f1ff; border-radius:12px; cursor:pointer;"
+          id="boxStartTime" onclick="setPickMode('start')">
+          <div style="font-size:0.8rem; color:#666;">Mulai Jam</div>
+          <div id="dispStartTime" style="font-size:1.4rem; font-weight:700; color:#6C5CE7;">--:--</div>
+        </div>
+        <div
+          style="flex:1; text-align:center; padding:10px; background:#f1f1ff; border-radius:12px; cursor:pointer; opacity:0.6;"
+          id="boxEndTime" onclick="setPickMode('end')">
+          <div style="font-size:0.8rem; color:#666;">Sampai Jam</div>
+          <div id="dispEndTime" style="font-size:1.4rem; font-weight:700; color:#6C5CE7;">--:--</div>
+        </div>
+      </div>
+
+      <button type="button" class="save-btn" onclick="addTimeSlot()" style="background:#00b894; margin-bottom:20px;">+
+        Tambah Rentang Waktu Ini</button>
+
+      <div id="slotList" class="slot-list" style="margin-bottom:20px;"></div>
+
+      <button type="button" class="save-btn" onclick="saveSchedule()">Selesai & Simpan Jadwal</button>
+      <button type="button" class="close-btn" onclick="closeScheduleModal()">Tutup</button>
+
+    </div>
+  </div>
+
+  <script type="module" src="../js/profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindFit Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+
+<body>
+
+    <div id="loading" class="loading">
+        Memuat data FindFit...
+    </div>
+
+    <div id="pageContent" style="display:none;">
+        <div class="banner">
+            Temukan partner olahraga di mana saja
+        </div>
+
+        <div class="navbar">
+            <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+                <img src="../assets/logo.png" alt="FindFit Logo"
+                    style="height: 60px; display: block; object-fit: contain;">
+            </div>
+            <div class="menu">
+                <a href="home.html" class="active">Beranda</a>
+                <a href="about.html">Tentang Kami</a>
+                <a href="event.html">Event</a>
+                <a href="friends.html">Teman</a>
+                <a href="community.html">Komunitas</a>
+                <a href="pro.html">Pro</a>
+                <a href="chat.html">Chat</a>
+                <a href="profile.html">Profil</a>
+                <a href="matching.html">Match</a>
+            </div>
+            <button class="logout-btn" onclick="logout()">Keluar</button>
+        </div>
+
+        <div class="user-box">
+            <img id="userPhoto" src="">
+            <div>
+                <h2 id="welcomeName">Halo!</h2>
+                <p>
+                    <span id="userSport">Olahraga</span> • <span id="userCity">Kota</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Temukan Partner Olahraga Kamu</h1>
+                <p>Cari teman olahraga berdasarkan minat, lokasi, dan jadwal latihan kamu.</p>
+                <button onclick="location.href='friends.html'">Cari Teman</button>
+            </div>
+            <img src="../assets/banner3.png">
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Aksi Cepat</h2>
+            <div class="quick-actions">
+                <div class="action-card" onclick="location.href='friends.html'">
+                    <h3>🏃 Cari Teman</h3>
+                    <p>Cari teman olahraga terdekat</p>
+                </div>
+                <div class="action-card" onclick="location.href='event.html'">
+                    <h3>📅 Gabung Event</h3>
+                    <p>Ikut event olahraga seru</p>
+                </div>
+                <div class="action-card" onclick="location.href='chat.html'">
+                    <h3>💬 Chat</h3>
+                    <p>Ngobrol dengan partner olahraga</p>
+                </div>
+                <div class="action-card" onclick="location.href='pro.html'">
+                    <h3>🔥 Upgrade Pro</h3>
+                    <p>Dapatkan match tanpa batas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Rekomendasi Teman</h2>
+            <div class="matches" id="matchesBox"></div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Event Terdekat</h2>
+            <div class="event-card">
+                <div class="event-left">
+                    <h3>Weekend Seluncur Es</h3>
+                    <p>13 September 2026 • Banjarmasin</p>
+                </div>
+                <button class="join-btn" onclick="location.href='event.html'">Gabung Event</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/home.js"></script>
+</body>
+
+</html>

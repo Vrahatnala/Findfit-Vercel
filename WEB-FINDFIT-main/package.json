@@ -1,0 +1,13 @@
+{
+  "name": "findfit-backend",
+  "version": "1.0.0",
+  "description": "Vercel serverless backend for FindFit",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.1.1",
+    "midtrans-client": "^1.3.1"
+  }
+}

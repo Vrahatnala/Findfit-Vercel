@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promosikan Event - FindFit</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/event.css">
+    <link rel="stylesheet" href="../css/event-promote.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo" onclick="location.href='home.html'" style="cursor: pointer;">
+            <img src="../assets/logo.png" alt="FindFit Logo" style="height: 60px; display: block; object-fit: contain;">
+        </div>
+        <div class="menu">
+            <a href="home.html">Beranda</a>
+            <a href="event.html" class="active">Event</a>
+            <a href="friends.html">Teman</a>
+            <a href="community.html">Komunitas</a>
+            <a href="pro.html">Pro</a>
+            <a href="chat.html">Chat</a>
+            <a href="profile.html">Profil</a>
+            <a href="matching.html">Match</a>
+        </div>
+        <button class="logout-btn" onclick="logout()">Keluar</button>
+    </div>
+
+    <div class="header">
+        <h1>Promosikan Eventmu</h1>
+        <p>Jangkau lebih banyak peserta dengan mempromosikan event olahragamu di FindFit.</p>
+    </div>
+
+    <div class="promote-container">
+        <!-- Form Section -->
+        <div class="form-section">
+            <h2>Detail Event</h2>
+            <form id="promoteForm" onsubmit="handlePromotion(event)">
+                <div class="form-group">
+                    <label for="eventName">Nama Event</label>
+                    <input type="text" id="eventName" placeholder="Contoh: Turnamen Futsal FindFit" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Tanggal Pelaksanaan</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Lokasi Event</label>
+                    <input type="text" id="eventLocation" placeholder="Contoh: GOR Hasanuddin Banjarmasin" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Deskripsi Event</label>
+                    <textarea id="eventDescription" rows="5"
+                        placeholder="Ceritakan keseruan dan detail eventmu di sini..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventBanner">Poster / Banner Event</label>
+                    <input type="file" id="eventBanner" accept="image/*" required>
+                </div>
+            </form>
+        </div>
+
+        <!-- Info & Payment Section -->
+        <div class="info-payment-section">
+            <div class="rules-box">
+                <h3>Aturan Promosi 📢</h3>
+                <ul class="rules-list">
+                    <li>Event harus berhubungan dengan olahraga atau gaya hidup sehat.</li>
+                    <li>Banner berukuran rasio 16:9 atau 1:1, tidak mengandung unsur SARA.</li>
+                    <li>Event akan tampil di halaman utama Event selama 7 hari kalender.</li>
+                    <li>Biaya promosi yang sudah dibayarkan tidak dapat dikembalikan.</li>
+                </ul>
+            </div>
+
+            <div class="payment-box">
+                <h3>Pembayaran Promosi</h3>
+                <p class="payment-desc">Scan QR Code di bawah ini untuk membayar biaya promosi menggunakan e-Wallet atau
+                    Mobile Banking.</p>
+
+                <div class="qris-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg"
+                        alt="QRIS Payment" class="qris-image">
+                    <div class="qris-amount">Rp 150.000</div>
+                    <div class="qris-note">Paket Promosi 7 Hari</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentProof">Unggah Bukti Pembayaran</label>
+                    <input type="file" id="paymentProof" accept="image/*" required form="promoteForm">
+                </div>
+
+                <button type="submit" class="submit-btn" form="promoteForm">Ajukan Promosi Event</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/event-promote.js"></script>
+</body>
+
+</html>

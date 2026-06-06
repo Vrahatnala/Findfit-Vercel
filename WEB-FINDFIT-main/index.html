@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindFit Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="left">
+    <img src="assets/logo.png">
+    <p>
+      Temukan partner olahraga terbaikmu<br>
+      Cari teman berdasarkan minat olahraga dan lokasi.
+    </p>
+  </div>
+
+  <div class="right">
+
+    <div class="tabs">
+      <button id="loginTab" class="active-tab" onclick="showLogin()">Login</button>
+      <button id="registerTab" class="inactive-tab" onclick="showRegister()">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form active" id="loginForm">
+
+      <h2>Selamat Datang</h2>
+      <p>Login untuk menemukan partner olahraga terbaikmu.</p>
+
+      <input type="email" id="loginEmail" placeholder="Email">
+
+      <div class="password-box">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <span class="toggle-password" onclick="togglePassword('loginPassword', this)">👁️</span>
+      </div>
+
+      <button class="submit-btn" onclick="login()">Login</button>
+
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form" id="registerForm">
+
+      <h2>Buat Akun Baru</h2>
+      <p>Daftar sekarang dan mulai cari partner olahraga.</p>
+
+      <div class="photo-preview">
+        <img id="previewPhoto" src="https://i.pinimg.com/736x/68/0e/72/680e72fa8f2aee7e8e4efcce0a4c9c1d.jpg">
+      </div>
+
+      <input type="file" id="registerPhoto" accept="image/*">
+      <input type="text" id="registerName" placeholder="Nama Lengkap">
+      <input type="email" id="registerEmail" placeholder="Email">
+
+      <div class="password-box">
+        <input type="password" id="registerPassword" placeholder="Password">
+        <span class="toggle-password" onclick="togglePassword('registerPassword', this)">👁️</span>
+      </div>
+
+      <div class="password-box" style="margin-top: 12px;">
+        <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi Password">
+        <span class="toggle-password" onclick="togglePassword('registerConfirmPassword', this)">👁️</span>
+      </div>
+
+      <div id="passwordInfo" class="password-info">
+        Minimal 8 karakter, huruf besar, angka, dan simbol
+      </div>
+
+      <select id="registerSport">
+        <option value="">Pilih Olahraga</option>
+        <option>Sepak Bola</option>
+        <option>Futsal</option>
+        <option>Basket</option>
+        <option>Badminton</option>
+        <option>Tenis</option>
+        <option>Padel</option>
+        <option>Golf</option>
+        <option>Lari</option>
+        <option>Gym</option>
+        <option>Yoga</option>
+        <option>Renang</option>
+        <option>Voli</option>
+        <option>Baseball</option>
+        <option>Softball</option>
+        <option>Hiking</option>
+        <option>Sepeda</option>
+        <option>Skateboard</option>
+        <option>Seluncur Es</option>
+        <option>Muay Thai</option>
+        <option>Tinju</option>
+        <option>Karate</option>
+        <option>Taekwondo</option>
+      </select>
+
+      <select id="registerCity">
+        <option value="">Pilih Kota</option>
+        <option>Banjarmasin</option>
+        <option>Banjarbaru</option>
+        <option>Jakarta</option>
+        <option>Bandung</option>
+        <option>Surabaya</option>
+        <option>Yogyakarta</option>
+        <option>Medan</option>
+        <option>Makassar</option>
+        <option>Semarang</option>
+        <option>Balikpapan</option>
+        <option>Samarinda</option>
+        <option>Palembang</option>
+        <option>Bogor</option>
+        <option>Depok</option>
+        <option>Tangerang</option>
+        <option>Bekasi</option>
+      </select>
+
+      <textarea id="registerBio" placeholder="Bio singkat..."></textarea>
+
+      <button class="submit-btn" onclick="register()">Register</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="js/index.js"></script>
+
+</body>
+</html>
